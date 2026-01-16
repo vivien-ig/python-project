@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+ <nav class="navbar">
+    <div class="nav-logo">WebDeV Shrine</div>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('form') }}">Form</a></li>
+      <li><a href="{{ url_for('display') }}">Users</a></li>
+    </ul>
+  </nav>
+
+<div class="container">
+  <h1>Registered Users</h1>
+
+  {% if users %}
+  <table>
+    <thead>
+      <tr>
+        {% for key in users[0].keys() %}
+          <th>{{ key.replace('_', ' ').title() }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        {% for key, value in user.items() %}
+          <td>{{ value }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No users found.</p>
+  {% endif %}
+
+  <a href="{{ url_for('home') }}" class="btn">Back to Home</a>
+</div>
+
+ <footer>
+    <p>&copy; 2026 WebDeV Shrine. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

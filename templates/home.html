@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Dev Sign Up</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+
+  <nav class="navbar">
+    <div class="nav-logo">WebDeV Shrine</div>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('form') }}">Form</a></li>
+      <li><a href="{{ url_for('display') }}">Users</a></li>
+    </ul>
+  </nav>
+
+ 
+  <div class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Design, Develop, Dominate! Accelerate your Web Dev career!</h1>
+      <p class="hero-text">Join our web development community — sign up today and code your ambitions.</p>
+      <a href="{{ url_for('form') }}" class="btn hero-btn">Sign Up Now</a>
+
+   
+      <div class="carousel">
+        <div class="slides">
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80" alt="Web design workspace">
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1506765515384-028b60a970df?auto=format&fit=crop&w=800&q=80" alt="Creative design tools">
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Team web design">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <footer>
+    <p>&copy; 2026 WebDeV Shrine. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

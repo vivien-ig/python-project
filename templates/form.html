@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">WebDeV Shrine</div>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('form') }}">Form</a></li>
+      <li><a href="{{ url_for('display') }}">Users</a></li>
+    </ul>
+  </nav>
+
+   <a href="{{ url_for('home') }}" class="btn back-btn">Back to Home</a>
+  <div class="form-container">
+
+    <h1>User Registration Form</h1>
+    
+   
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" novalidate>
+      <div class="input-group">
+        <input type="text" name="first_name" placeholder="First Name" value="{{ data.first_name if data }}" required>
+        <input type="text" name="last_name" placeholder="Last Name" value="{{ data.last_name if data }}" required>
+      </div>
+      <div class="input-group">
+        <input type="text" name="city" placeholder="City" value="{{ data.city if data }}" required>
+        <input type="text" name="state" placeholder="State" value="{{ data.state if data }}" required>
+      </div>
+      <div class="input-group">
+        <input type="text" name="country" placeholder="Country" value="{{ data.country if data }}" required>
+        <input type="text" name="postal_code" placeholder="Postal Code" value="{{ data.postal_code if data }}" required>
+      </div>
+      <div class="input-group">
+        <select name="gender" required>
+          <option value="">Select Gender</option>
+          <option value="Male" {% if data.gender=='Male' %}selected{% endif %}>Male</option>
+          <option value="Female" {% if data.gender=='Female' %}selected{% endif %}>Female</option>
+          <option value="Other" {% if data.gender=='Other' %}selected{% endif %}>Other</option>
+        </select>
+        <input type="date" name="date_of_birth" value="{{ data.date_of_birth if data }}" required>
+      </div>
+      <div class="input-group">
+        <input type="text" name="phone" placeholder="Phone Number" value="{{ data.phone if data }}" required>
+        <input type="email" name="email" placeholder="Email" value="{{ data.email if data }}" required>
+      </div>
+      <div class="input-group">
+        <input type="text" name="address" placeholder="Address" value="{{ data.address if data }}" required>
+      </div>
+
+      <button type="submit" class="btn">Submit</button>
+      <a href="{{ url_for('home') }}" class="btn back-btn">Back to Home</a>
+    </form>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 WebDeV Shrine. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
