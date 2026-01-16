@@ -1,4 +1,4 @@
-create database userDb;
+create database userdb;
 
 CREATE TABLE `userdb`.`user` (
   `id` INT NOT NULL AUTO_INCREMENT,
